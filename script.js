@@ -31,11 +31,17 @@ let questions = [
     }
 ]
 // TODO: Declare an empty array that will hold the user's answers
+let userAnswers = [];
 
 // TODO: Declare a variable to keep track of which question (index) we are on
 let index = 0;
 
 function showNextQuestion() {
+        //check amnswers
+        if  (index >= questions.length) {
+            checkAnswers();
+            return;
+        }
     // TODO: Get the current question
     let question = questions[index];
     
@@ -44,17 +50,17 @@ function showNextQuestion() {
     questionElem.innerText = question.question;
 
     // TODO: Set the text of each option element
-    let option1Text = document.getElementById("option1Text");
-    option1Text .innerText = question.option1;
+    let option1text = document.getElementById("option1text");
+    option1text.innerText = question.option1;
 
-    let option2Text = document.getElementById("option2Text");
-    option2Text .innerText = question.option2;
+    let option2text = document.getElementById("option2text");
+    option2text .innerText = question.option2;
 
-    let option3Text = document.getElementById("option3Text");
-    option3Text .innerText = question.option3;
+    let option3text = document.getElementById("option3text");
+    option3text .innerText = question.option3;
 
-    let option4Text = document.getElementById("option4Text");
-    option4Text .innerText = question.option4;
+    let option4text = document.getElementById("option4text");
+    option4text .innerText = question.option4;
 }
 
 // TODO: Call showNextQuestion to load the first question when the page loads
@@ -75,18 +81,43 @@ function submitAnswer(event) {
     let question = questions[index];
 
     // TODO: Use a conditional (if/else-if) to check which option was clicked and push the option text into the userAnswer array
-of (option1.checked); {
-    console.log("Opttion1 Picked");
+if (option1.checked) {
+    console.log("Option1 Picked");
+    userAnswers.push(question.option1);
 }
+else if (option2.checked) {
+    userAnswers.push(question.option2);
+}
+else if (option3.checked) {
+    userAnswers.push(question.option3);
+}
+else if (option4.checked) {
+    userAnswers.push(question.option4);
+}
+else {
+    alert("You must select an answer");
+    return;
+}
+console.log(userAnswers);
     // TODO: Add one to the question index
-
+    index = index + 1;
     // TODO: Load the next question
+
 }
 
 function checkAnswers() {
     // TODO: Iterate through the user answers array and count how many are correct
-
+    console.log("Checking Answers");
+    let correct = 0;
+    for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] === questions[i].answer) {
+            correct = correct + 1;
+        }
+    }
     // TODO: Show an alert to the user with how many they got right out of the total
-
+    alert("You got " + correct + " out of " + questions.length + " correct!");
     // TODO: Reset and start over
+    userAnswers = [];
+    index = 0;
+    showNextQuestion();
 }
